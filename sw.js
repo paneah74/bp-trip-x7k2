@@ -1,32 +1,19 @@
-// Offline support: pages are served from the phone's cache first and refreshed in the background.
-// After you edit trip.json, open the app twice (once online) to see the change.
-// Bump CACHE (v1 -> v2) if you ever change the code files and the app seems stuck on the old version.
+/* Offline support. Newest files are used when online; saved copies are used when offline. */
 const CACHE = 'budapest-trip-v1';
-const CORE = ['./', 'index.html', 'trip.json', 'manifest.webmanifest', 'photo.jpg',
-              'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const FILES = ['./', './index.html', './trip.json', './manifest.webmanifest', './photo.jpg',
+               './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(CORE.map((u) => c.add(u)))).then(() => self.skipWaiting()));
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(FILES.map(f => c.add(f)))).then(() => self.skipWaiting()));
 });
-
-self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-
-self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  const sameOrigin = url.origin === location.origin;
-  const fonts = url.hostname.endsWith('googleapis.com') || url.hostname.endsWith('gstatic.com');
-  if (!sameOrigin && !fonts) return;
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  if (new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => {
-      const net = fetch(req).then((res) => {
-        if (res && (res.ok || res.type === 'opaque')) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
-        return res;
-      }).catch(() => hit || (req.mode === 'navigate' ? caches.match('index.html') : undefined));
-      return hit || net;
-    })
+    fetch(e.request).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return res; })
+      .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
   );
 });

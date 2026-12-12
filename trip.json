@@ -415,7 +415,7 @@
           "links": [],
           "files": [],
           "notes": [
-            "Fit this around your dinner time, which is still missing.",
+            "Dinner is at 19:00 at Tokio, close to the Chain Bridge, so there is time for Castle Hill first.",
             "Other options: Vörösmarty tér market (12:00-18:00), Széchenyi bath (10:00-20:00, minimum age 14), or Nutcracker at the Opera (resumes Dec 26, sells out).",
             "Szimpla Kert ruin bar (Kazinczy utca 14) is next to the Jewish Quarter if you want a warm stop after the tour.",
             "Buda Castle Christmas market (Szentháromság tér): its 2026 dates and holiday hours were not confirmed, so check that it is running."
@@ -445,13 +445,37 @@
         },
         {
           "id": "d3-dinner",
-          "status": "pending",
+          "time": "19:00",
+          "endTime": "21:00",
+          "status": "booked",
           "type": "food",
-          "title": "Dinner (booked, confirmation to add)",
-          "details": "Restaurant, time, address and booking reference missing.",
+          "title": "Dinner: reservation at Tokio",
+          "details": "Booked from 19:00 to 21:00. Japanese and Asian fusion restaurant. The calendar entry names Daniel Paneah, probably the booking name. It does not show the number of guests, so confirm the table is for 3.",
+          "location": {
+            "name": "TOKIO",
+            "address": "Széchenyi István tér 7-8, 1051 Budapest",
+            "lat": 47.5002927,
+            "lng": 19.0476861,
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=TOKIO%2C%20Sz%C3%A9chenyi%20Istv%C3%A1n%20t%C3%A9r%207-8%2C%20Budapest"
+          },
+          "contact": {
+            "name": "Tokio",
+            "phone": "+36 70 333 2176"
+          },
+          "getThere": {
+            "mode": "Walk",
+            "minutes": 12,
+            "distance": "about 900 m",
+            "leaveBy": "18:40",
+            "note": "The walk itself is about 12 minutes; the rest is buffer so you arrive by 18:55. This is an estimate from the map positions, so check it once in a map app.",
+            "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kir%C3%A1ly%20utca%208%2C%201061%20Budapest&destination=47.5002927%2C19.0476861&travelmode=walking"
+          },
           "links": [],
           "files": [],
-          "notes": []
+          "notes": [
+            "Your calendar has a reminder 30 minutes before.",
+            "It is a few minutes from the Basilica and close to the Chain Bridge, so you can walk down from Castle Hill over the bridge and be there on time."
+          ]
         }
       ],
       "landmark": "synagogue"
@@ -645,11 +669,11 @@
   "openItems": [
     "Apartment: check-in time, key/door-code instructions, check-out time, host phone",
     "Dec 25 dinner: not booked",
-    "Dec 26 dinner: restaurant, time, address, booking reference",
     "Cruise: confirm the guaranteed window seats are on the booking",
     "Save the cruise voucher and tour confirmations as PDFs or screenshots on each phone",
     "Dec 25: check City Park rink ticket prices and that it is open before going",
-    "Dec 27: shopping plan is up to the girls (optional: Dohány Synagogue or a Parliament tour, both need tickets bought in advance)"
+    "Dec 27: shopping plan is up to the girls (optional: Dohány Synagogue or a Parliament tour, both need tickets bought in advance)",
+    "Dec 26 dinner at Tokio: check that the table is for 3 (the calendar entry does not say)"
   ],
   "photo": "photo.jpg",
   "inbox": []

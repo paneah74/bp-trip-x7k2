@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Budapest trip</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F2C200">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Budapest">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F6F8; --surface: #FFFFFF; --ink: #14233B; --muted: #586277; --line: #D7DCE5;
+  --yellow: #F2C200; --on-yellow: #14233B; --bar: #F5F6F8; --link: #0B4FA8;
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif-condensed, system-ui, sans-serif;
+  --body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1524; --surface: #16213A; --ink: #EDF1F8; --muted: #A3AEC4; --line: #2B3A57;
+    --bar: #0D1524; --link: #8DB8FF; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1524; --surface: #16213A; --ink: #EDF1F8; --muted: #A3AEC4; --line: #2B3A57;
+  --bar: #0D1524; --link: #8DB8FF; color-scheme: dark;
+}
+html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1.0625rem/1.5 var(--body); -webkit-text-size-adjust: 100%;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bar);
+}
+a { color: var(--link); text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 40rem; margin: 0 auto; padding: 0 1rem; }
+header.top { padding: 1.25rem 0 0.75rem; }
+.hd { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.hd-text { min-width: 0; }
+.us { width: 5rem; height: 5rem; flex: 0 0 auto; object-fit: cover; border-radius: 14px; border: 3px solid var(--yellow); }
+.us-big { display: block; width: 100%; max-width: 22rem; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 14px; border: 3px solid var(--yellow); margin: 0.3rem 0 0.4rem; }
+.skyline { display: block; width: 100%; height: 4.5rem; margin-top: 0.7rem; color: var(--on-yellow); }
+.skyline svg { display: block; width: 100%; height: 100%; }
+header.top h1 { font: 700 2.1rem/1.05 var(--display); margin: 0; letter-spacing: 0.01em; }
+header.top p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.98rem; }
+nav.days {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 11; background: var(--bar);
+  border-bottom: 1px solid var(--line);
+}
+nav.days .wrap { display: flex; gap: 0.5rem; overflow-x: auto; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+nav.days a {
+  flex: 0 0 auto; min-height: 44px; display: inline-flex; align-items: center; padding: 0 1rem;
+  border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none;
+  font: 700 1.2rem/1 var(--display); letter-spacing: 0.02em; background: var(--surface);
+}
+nav.days a[aria-current="page"] { background: var(--yellow); color: var(--on-yellow); border-color: var(--yellow); }
+.banner { background: var(--yellow); color: var(--on-yellow); padding: 1.1rem 0 0; margin-top: 1rem; }
+.banner h2 { font: 700 2.6rem/1 var(--display); margin: 0; letter-spacing: 0.01em; }
+.banner p { margin: 0.3rem 0 0; font-weight: 700; font-size: 1.1rem; }
+.daynotes { margin: 0; padding: 0.9rem 0 0.2rem; color: var(--muted); font-size: 0.95rem; }
+.daynotes p { margin: 0 0 0.35rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin: 0.6rem 0 0; padding: 0; list-style: none; font-size: 0.9rem; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 0.4rem; }
+.dot { width: 0.85rem; height: 0.85rem; border-radius: 50%; flex: 0 0 auto; display: inline-block; }
+.dot.booked { background: var(--ink); }
+.dot.suggestion { border: 2px dashed var(--muted); background: var(--bg); }
+.dot.pending { border: 3px solid var(--yellow); background: var(--bg); }
+.timeline { margin: 0; padding: 0.5rem 0 2rem; list-style: none; }
+.item { display: grid; grid-template-columns: 5rem 1fr; gap: 0; }
+.when { text-align: right; padding: 1rem 0.9rem 0 0; }
+.when .t { font: 700 1.35rem/1 var(--display); white-space: nowrap; }
+.when .u, .when .a { font-size: 0.8rem; color: var(--muted); line-height: 1.2; margin-top: 0.2rem; }
+.main { position: relative; padding: 1rem 0 1.1rem 1.6rem; border-left: 2px solid var(--line); border-bottom: 1px solid var(--line); }
+.item:last-child .main { border-bottom: 0; }
+.main > .dot { position: absolute; left: -0.5rem; top: 1.2rem; box-shadow: 0 0 0 4px var(--bg); }
+.main h3 { font: 700 1.3rem/1.15 var(--display); margin: 0 0 0.15rem; letter-spacing: 0.01em; }
+.status { margin: 0 0 0.4rem; font-size: 0.88rem; color: var(--muted); }
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.head > div:first-child { min-width: 0; }
+.badge { flex: 0 0 auto; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--yellow); color: var(--on-yellow); display: flex; align-items: center; justify-content: center; }
+.badge svg { display: block; width: 2.3rem; height: 2.3rem; }
+.status.pending { color: var(--ink); font-weight: 700; }
+.main p { margin: 0 0 0.5rem; }
+.route { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0.55rem 0.7rem; margin: 0 0 0.5rem; font-size: 0.97rem; }
+.route div + div { margin-top: 0.2rem; }
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.25rem 0 0.5rem; }
+.btn {
+  min-height: 44px; display: inline-flex; align-items: center; padding: 0 0.9rem; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--link); font: 700 0.98rem var(--body);
+  text-decoration: none; cursor: pointer;
+}
+.ref { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.92rem; color: var(--ink); user-select: all; }
+details.notes { margin-top: 0.2rem; }
+details.notes summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--muted); }
+details.notes ul { margin: 0 0 0.3rem; padding-left: 1.1rem; }
+details.notes li { margin-bottom: 0.35rem; }
+.panel { padding: 1.2rem 1rem 0.4rem; }
+.panel h2 { font: 700 1.9rem/1.1 var(--display); margin: 0 0 0.4rem; }
+.panel p { margin: 0 0 0.4rem; }
+.panel h2:not(:first-child) { margin-top: 1.6rem; }
+.facts { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.45rem 0.8rem; margin: 0.6rem 0 0.4rem; padding: 0.9rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.btn .ref { margin-left: 0.45rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 700; }
+.panel ul.plain { margin: 0.2rem 0 0.6rem; padding-left: 1.1rem; }
+.flightline { border-top: 1px solid var(--line); padding: 0.7rem 0; }
+.flightline h3 { font: 700 1.25rem/1.15 var(--display); margin: 0 0 0.2rem; }
+.check { display: flex; gap: 0.7rem; align-items: flex-start; min-height: 44px; padding: 0.35rem 0; border-top: 1px solid var(--line); }
+.check input { width: 1.4rem; height: 1.4rem; margin-top: 0.15rem; accent-color: var(--ink); flex: 0 0 auto; }
+.check label { flex: 1; }
+.check input:checked + label { color: var(--muted); text-decoration: line-through; }
+footer { color: var(--muted); font-size: 0.88rem; padding: 0.5rem 0 2rem; }
+footer p { margin: 0 0 0.3rem; }
+@media (min-width: 40rem) { .banner h2 { font-size: 3.2rem; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap hd">
+  <div class="hd-text">
+    <h1 id="trip-title"></h1>
+    <p id="trip-dates"></p>
+    <p id="trip-who"></p>
+  </div>
+  <img id="us" class="us" width="80" height="80" alt="The three of us smiling in front of a balloon arch">
+</div></header>
+<nav class="days" aria-label="Days"><div class="wrap" id="nav"></div></nav>
+<main id="view" aria-live="polite"></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script>
+function boot(data) {
+  var LANDMARKS = {"chain-bridge": "<svg viewBox=\"0 0 320 70\" preserveAspectRatio=\"xMidYMax meet\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><rect x=\"0\" y=\"56\" width=\"320\" height=\"3\"/><path fill-rule=\"evenodd\" d=\"M86 59V14H100V59ZM90 59V46a3 3 0 0 1 6 0V59Z\"/><path fill-rule=\"evenodd\" d=\"M220 59V14H234V59ZM224 59V46a3 3 0 0 1 6 0V59Z\"/><path d=\"M84 14H102L93 5ZM218 14H236L227 5Z\"/><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M0 54Q60 50 93 12\"/><path d=\"M93 12Q160 58 227 12\"/><path d=\"M227 12Q260 50 320 54\"/><path stroke-width=\"1\" d=\"M8 53.3V56M16 52.3V56M24 50.8V56M32 49.0V56M40 46.6V56M48 43.7V56M56 40.2V56M64 36.0V56M72 30.9V56M80 24.8V56M101 17.2V56M109 21.7V56M117 25.5V56M125 28.7V56M133 31.3V56M141 33.2V56M149 34.4V56M157 35.0V56M165 34.9V56M173 34.1V56M181 32.7V56M189 30.7V56M197 28.0V56M205 24.6V56M213 20.6V56M221 15.9V56M236 21.3V56M244 28.0V56M252 33.6V56M260 38.2V56M268 42.1V56M276 45.2V56M284 47.9V56M292 49.9V56M300 51.6V56M308 52.8V56M316 53.7V56\"/></g><path d=\"M0 67 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".55\"/></svg>", "basilica": "<svg viewBox=\"0 0 320 70\" preserveAspectRatio=\"xMidYMax meet\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><rect x=\"76\" y=\"52\" width=\"168\" height=\"16\"/><rect x=\"96\" y=\"42\" width=\"128\" height=\"12\"/><path d=\"M126 44H194L160 30Z\"/><rect x=\"100\" y=\"24\" width=\"16\" height=\"20\"/><rect x=\"204\" y=\"24\" width=\"16\" height=\"20\"/><path d=\"M100 24A8 8 0 0 1 116 24ZM204 24A8 8 0 0 1 220 24Z\"/><path stroke=\"currentColor\" stroke-width=\"1.5\" d=\"M108 16V9M212 16V9\"/><rect x=\"140\" y=\"26\" width=\"40\" height=\"18\"/><path d=\"M138 26A22 18 0 0 1 182 26Z\"/><rect x=\"157\" y=\"1\" width=\"6\" height=\"9\"/><path d=\"M0 67 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".55\"/></svg>", "synagogue": "<svg viewBox=\"0 0 320 70\" preserveAspectRatio=\"xMidYMax meet\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><rect x=\"112\" y=\"34\" width=\"96\" height=\"34\"/><path d=\"M112 34L160 18L208 34Z\"/><circle cx=\"160\" cy=\"42\" r=\"8\" fill=\"var(--yellow)\"/><circle cx=\"160\" cy=\"42\" r=\"4\" fill=\"currentColor\"/><rect x=\"92\" y=\"26\" width=\"24\" height=\"42\"/><rect x=\"204\" y=\"26\" width=\"24\" height=\"42\"/><path d=\"M92 26C88 18 96 12 104 2C112 12 120 18 116 26ZM204 26C200 18 208 12 216 2C224 12 232 18 228 26Z\"/><path stroke=\"currentColor\" stroke-width=\"1.5\" d=\"M104 2V0M216 2V0\"/><rect x=\"102\" y=\"34\" width=\"4\" height=\"12\" fill=\"var(--yellow)\"/><rect x=\"214\" y=\"34\" width=\"4\" height=\"12\" fill=\"var(--yellow)\"/><rect x=\"128\" y=\"52\" width=\"5\" height=\"14\" fill=\"var(--yellow)\"/><rect x=\"187\" y=\"52\" width=\"5\" height=\"14\" fill=\"var(--yellow)\"/><rect x=\"157.5\" y=\"54\" width=\"5\" height=\"14\" fill=\"var(--yellow)\"/><path d=\"M0 67 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".55\"/></svg>", "parliament": "<svg viewBox=\"0 0 320 70\" preserveAspectRatio=\"xMidYMax meet\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><rect x=\"30\" y=\"50\" width=\"260\" height=\"18\"/><path d=\"M34 50h4l-2 -7ZM44 50h4l-2 -7ZM54 50h4l-2 -7ZM64 50h4l-2 -7ZM74 50h4l-2 -7ZM84 50h4l-2 -7ZM94 50h4l-2 -7ZM104 50h4l-2 -7ZM114 50h4l-2 -7ZM124 50h4l-2 -7ZM134 50h4l-2 -7ZM144 50h4l-2 -7ZM154 50h4l-2 -7ZM164 50h4l-2 -7ZM174 50h4l-2 -7ZM184 50h4l-2 -7ZM194 50h4l-2 -7ZM204 50h4l-2 -7ZM214 50h4l-2 -7ZM224 50h4l-2 -7ZM234 50h4l-2 -7ZM244 50h4l-2 -7ZM254 50h4l-2 -7ZM264 50h4l-2 -7ZM274 50h4l-2 -7ZM284 50h4l-2 -7Z\"/><path d=\"M30 42H52L41 26ZM268 42H290L279 26ZM82 38H98L90 20ZM222 38H238L230 20Z\"/><rect x=\"136\" y=\"30\" width=\"48\" height=\"20\"/><path d=\"M136 30C136 14 148 10 160 4C172 10 184 14 184 30Z\"/><path stroke=\"currentColor\" stroke-width=\"1.5\" d=\"M160 4V0\"/><rect x=\"36\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"48\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"60\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"72\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"84\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"96\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"108\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"120\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"132\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"144\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"156\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"168\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"180\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"192\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"204\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"216\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"228\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"240\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"252\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"264\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"276\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><path d=\"M0 67 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".55\"/></svg>"};
+  var ICONS = {
+    boat: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M5 29H43L39 37H9Z"/><rect x="11" y="21" width="26" height="8" rx="1"/><rect x="17" y="14" width="14" height="7" rx="1"/><rect x="23" y="7" width="2" height="7"/><path d="M25 7H31L25 10Z"/><g fill="var(--yellow)"><rect x="14" y="23.5" width="4" height="3"/><rect x="22" y="23.5" width="4" height="3"/><rect x="30" y="23.5" width="4" height="3"/><rect x="20" y="16.5" width="3" height="2.5"/><rect x="25" y="16.5" width="3" height="2.5"/></g><path d="M3 42q4.5-4 9 0t9 0t9 0t9 0t9 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    skate: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M14 6H25V21C25 23.5 26.5 25 29 26L35 28C38.5 29.2 40.5 31.5 40.5 34V35H14Z"/><rect x="10" y="38" width="34" height="3" rx="1.5"/><rect x="15" y="35" width="3" height="4"/><rect x="33" y="35" width="3" height="4"/><path d="M44 38.5Q47.5 38.5 46.5 34.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16.5 12H22M16.5 16H22M16.5 20H22" fill="none" stroke="var(--yellow)" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    'magen-david': '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"><path d="M24 8L38.7 33.5H9.3Z"/><path d="M24 42L9.3 16.5H38.7Z"/></svg>'
+  };
+  var usImg = document.getElementById('us');
+  if (data.photo) { usImg.onerror = function () { usImg.remove(); }; usImg.src = data.photo; } else usImg.remove();
+
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'class') n.className = attrs[k]; else n.setAttribute(k, attrs[k]);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c == null || c === false) continue;
+      n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    }
+    return n;
+  }
+  function fmtDate(iso, long) {
+    var d = new Date(iso + 'T12:00:00');
+    return d.toLocaleDateString('en-GB', long
+      ? { weekday: 'long', day: 'numeric', month: 'long' }
+      : { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  function hashFor(day) { return day.weekday.slice(0, 3).toLowerCase() + '-' + day.date.slice(8); }
+  function statusText(s) {
+    return s === 'booked' ? 'Booked' : s === 'pending' ? 'Needs details' : 'Idea, not booked';
+  }
+
+  var t = data.trip;
+  document.getElementById('trip-title').textContent = t.title;
+  document.getElementById('trip-dates').textContent = fmtDate(t.startDate, false) + ' to ' + fmtDate(t.endDate, false) + ' ' + t.endDate.slice(0, 4);
+  document.getElementById('trip-who').textContent = 'Travelers: ' + t.travelers.join(', ');
+
+  var nav = document.getElementById('nav');
+  var view = document.getElementById('view');
+  var links = {};
+  data.days.forEach(function (d) {
+    var a = el('a', { href: '#' + hashFor(d) }, d.weekday.slice(0, 3) + ' ' + d.date.slice(8).replace(/^0/, ''));
+    links[hashFor(d)] = a; nav.appendChild(a);
+  });
+  var infoLink = el('a', { href: '#info' }, 'Trip info');
+  links['info'] = infoLink; nav.appendChild(infoLink);
+
+  function copyText(text, btn) {
+    var done = function () { var old = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = old; }, 1500); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); return; }
+    } catch (e) {}
+    fallback();
+    function fallback() {
+      try {
+        var ta = el('textarea', { 'aria-hidden': 'true' }); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+      } catch (e) { btn.textContent = 'Select and copy the code'; }
+    }
+  }
+
+  function savePdf(url, name, btn) {
+    var old = btn.textContent;
+    function reset(text) { btn.textContent = text; setTimeout(function () { btn.textContent = old; }, 2500); }
+    var ready = (window.claude && window.claude.use) ? window.claude.use('downloads') : Promise.resolve(null);
+    ready.then(function (dl) {
+      if (!dl) { reset('Saving is not available here'); return; }
+      return fetch(url).then(function (r) { if (!r.ok) throw new Error('fetch'); return r.blob(); })
+        .then(function (blob) { return dl.save({ filename: name, data: blob }); })
+        .then(function () { reset('Saved'); });
+    }).catch(function (e) { reset(e && e.code === 'declined' ? 'Cancelled' : 'Could not save'); });
+  }
+
+  function renderItem(it) {
+    var when = el('div', { class: 'when' });
+    if (it.time) {
+      when.appendChild(el('div', { class: 't' }, it.time));
+      if (it.endTime) when.appendChild(el('div', { class: 'u' }, 'until ' + it.endTime));
+    } else {
+      when.appendChild(el('div', { class: 'a' }, 'Any time'));
+    }
+    var head = el('div', { class: 'head' }, el('div', null,
+      el('h3', null, it.title),
+      el('p', { class: 'status ' + it.status }, statusText(it.status))));
+    if (it.icon && ICONS[it.icon]) {
+      var badge = el('div', { class: 'badge', 'aria-hidden': 'true' });
+      badge.innerHTML = ICONS[it.icon];
+      head.appendChild(badge);
+    }
+    var main = el('div', { class: 'main' },
+      el('span', { class: 'dot ' + it.status, 'aria-hidden': 'true' }), head);
+    if (it.details) main.appendChild(el('p', null, it.details));
+    if (it.getThere) {
+      var g = it.getThere;
+      main.appendChild(el('div', { class: 'route' },
+        el('div', null, 'Getting there from the apartment'),
+        el('div', null, g.mode + ', about ' + g.minutes + ' minutes (' + g.distance + ')'),
+        el('div', null, 'Leave by ' + g.leaveBy),
+        g.note ? el('div', { class: 'status' }, g.note) : null));
+    }
+
+    if (it.flight) {
+      var f = it.flight;
+      var box = el('div', { class: 'route' },
+        el('div', null, f.from.code + ' ' + f.from.time + ', Terminal ' + f.from.terminal + ', ' + f.from.name),
+        el('div', null, f.to.code + ' ' + f.to.time + (f.to.date ? ' on ' + fmtDate(f.to.date, false) : '') + ', Terminal ' + f.to.terminal + ', ' + f.to.name));
+      if (it.seats) box.appendChild(el('div', null, 'Seats: ' + Object.keys(it.seats).map(function (k) { return k + ' ' + it.seats[k]; }).join(', ')));
+      main.appendChild(box);
+    }
+
+    var row = el('div', { class: 'row' });
+    if (it.reference) {
+      var b = el('button', { type: 'button', class: 'btn', 'aria-label': 'Copy booking reference ' + it.reference }, 'Booking ');
+      b.appendChild(el('span', { class: 'ref' }, it.reference));
+      b.addEventListener('click', function () { copyText(it.reference, b); });
+      row.appendChild(b);
+    }
+    if (it.location && it.location.mapUrl) {
+      row.appendChild(el('a', { class: 'btn', href: it.location.mapUrl, target: '_blank', rel: 'noopener' }, 'Open in maps'));
+    }
+    if (it.getThere && it.getThere.mapUrl) {
+      row.appendChild(el('a', { class: 'btn', href: it.getThere.mapUrl, target: '_blank', rel: 'noopener' }, 'Walking directions'));
+    }
+    if (it.contact && it.contact.phone) {
+      row.appendChild(el('a', { class: 'btn', href: 'tel:' + it.contact.phone.replace(/\s+/g, '') }, 'Call ' + it.contact.name));
+    }
+    if (it.contact && it.contact.email) {
+      row.appendChild(el('a', { class: 'btn', href: 'mailto:' + it.contact.email }, 'Email ' + it.contact.name));
+    }
+    (it.links || []).forEach(function (l) {
+      row.appendChild(el('a', { class: 'btn', href: l.url, target: '_blank', rel: 'noopener' }, l.label));
+    });
+    (it.files || []).forEach(function (p) {
+      if (p && p.view) { row.appendChild(el('a', { class: 'btn', href: '#' + p.view }, p.label || 'View document')); return; }
+      var u = typeof p === 'string' ? p : p.url, lb = typeof p === 'string' ? 'Open ticket' : (p.label || 'Open ticket');
+      row.appendChild(el('a', { class: 'btn', href: u, target: '_blank', rel: 'noopener' }, lb));
+      if (typeof p !== 'string' && p.filename && /\.pdf$/i.test(p.filename)) {
+        var sb = el('button', { type: 'button', class: 'btn' }, 'Save PDF');
+        sb.addEventListener('click', function () { savePdf(u, p.filename, sb); });
+        row.appendChild(sb);
+      }
+    });
+    if (it.location && it.location.name) {
+      main.appendChild(el('p', null, 'Place: ' + it.location.name + (it.location.address ? ', ' + it.location.address : '')));
+    }
+    if (row.childNodes.length) main.appendChild(row);
+
+    if (it.notes && it.notes.length) {
+      var ul = el('ul');
+      it.notes.forEach(function (n) { ul.appendChild(el('li', null, n)); });
+      main.appendChild(el('details', { class: 'notes' }, el('summary', null, 'Notes (' + it.notes.length + ')'), ul));
+    }
+    return el('li', { class: 'item' }, when, main);
+  }
+
+  function skyline(key) {
+    var box = el('div', { class: 'skyline', 'aria-hidden': 'true' });
+    if (LANDMARKS[key]) box.innerHTML = LANDMARKS[key];
+    return box;
+  }
+
+  function renderDay(d) {
+    var frag = document.createDocumentFragment();
+    frag.appendChild(el('div', { class: 'banner' }, el('div', { class: 'wrap' },
+      el('h2', null, fmtDate(d.date, true)), el('p', null, d.title), skyline(d.landmark))));
+    var top = el('div', { class: 'wrap' });
+    if (d.dayNotes && d.dayNotes.length) {
+      var notes = el('div', { class: 'daynotes' });
+      d.dayNotes.forEach(function (n) { notes.appendChild(el('p', null, n)); });
+      top.appendChild(notes);
+    }
+    top.appendChild(el('ul', { class: 'legend' },
+      el('li', null, el('span', { class: 'dot booked', 'aria-hidden': 'true' }), 'Booked'),
+      el('li', null, el('span', { class: 'dot suggestion', 'aria-hidden': 'true' }), 'Idea, not booked'),
+      el('li', null, el('span', { class: 'dot pending', 'aria-hidden': 'true' }), 'Needs details')));
+    var list = el('ol', { class: 'timeline' });
+    d.items.forEach(function (it) { list.appendChild(renderItem(it)); });
+    top.appendChild(list);
+    frag.appendChild(top);
+    return frag;
+  }
+
+  function store(key, val) { try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); } catch (e) { return null; } }
+
+  function renderInfo() {
+    var L = data.lodging, wrap = el('div', { class: 'wrap panel' });
+    if (data.photo) {
+      wrap.appendChild(el('h2', null, 'Who is travelling'));
+      var big = el('img', { class: 'us-big', src: data.photo, alt: 'The three of us smiling in front of a balloon arch' });
+      big.onerror = function () { big.remove(); };
+      wrap.appendChild(big);
+      wrap.appendChild(el('p', null, data.trip.travelers.join(', ') + '.'));
+    }
+    wrap.appendChild(el('h2', null, 'Where you are staying'));
+    wrap.appendChild(el('p', null, L.name + ', ' + L.address));
+    wrap.appendChild(el('p', null, 'Check in ' + fmtDate(L.checkIn, false) + ', check out ' + fmtDate(L.checkOut, false) + ' (' + L.nights + ' nights).'));
+    wrap.appendChild(el('p', null, 'Nearest metro: ' + L.nearestMetro + '.'));
+    if (L.pending && L.pending.length) {
+      wrap.appendChild(el('p', null, 'Still needed from the host:'));
+      var ul = el('ul', { class: 'plain' }); L.pending.forEach(function (p) { ul.appendChild(el('li', null, p)); }); wrap.appendChild(ul);
+    }
+    wrap.appendChild(el('div', { class: 'row' }, el('a', { class: 'btn', href: L.mapUrl, target: '_blank', rel: 'noopener' }, 'Open in maps')));
+
+    wrap.appendChild(el('h2', null, 'Flights'));
+    data.days.forEach(function (d) {
+      d.items.filter(function (i) { return i.flight; }).forEach(function (i) {
+        var f = i.flight, h = el('div', { class: 'flightline' },
+          el('h3', null, f.number + ', ' + fmtDate(d.date, false)),
+          el('p', null, f.from.code + ' ' + f.from.time + ' (Terminal ' + f.from.terminal + ') to ' + f.to.code + ' ' + f.to.time + ' (Terminal ' + f.to.terminal + ')'),
+          el('p', null, 'Seats: ' + Object.keys(i.seats).map(function (k) { return k + ' ' + i.seats[k]; }).join(', ')));
+        var b = el('button', { type: 'button', class: 'btn' }, 'Booking '); b.appendChild(el('span', { class: 'ref' }, i.reference));
+        b.addEventListener('click', function () { copyText(i.reference, b); });
+        h.appendChild(el('div', { class: 'row' }, b));
+        wrap.appendChild(h);
+      });
+    });
+
+    wrap.appendChild(el('h2', null, 'Links and tickets'));
+    var inbox = data.inbox || [];
+    if (!inbox.length) wrap.appendChild(el('p', null, 'Nothing added yet. New links and tickets go in the inbox list in trip.json.'));
+    inbox.forEach(function (x) {
+      var box = el('div', { class: 'flightline' }, el('h3', null, x.title || x.url || 'Item'));
+      if (x.note) box.appendChild(el('p', null, x.note));
+      if (x.url) box.appendChild(el('div', { class: 'row' }, el('a', { class: 'btn', href: x.url, target: '_blank', rel: 'noopener' }, x.label || 'Open')));
+      wrap.appendChild(box);
+    });
+
+    wrap.appendChild(el('h2', null, 'Still to do'));
+    wrap.appendChild(el('p', null, 'Ticks are saved on this phone only.'));
+    data.openItems.forEach(function (text, n) {
+      var id = 'open-' + n, box = el('input', { type: 'checkbox', id: id });
+      box.checked = store('budapest-' + id) === '1';
+      box.addEventListener('change', function () { store('budapest-' + id, box.checked ? '1' : '0'); });
+      wrap.appendChild(el('div', { class: 'check' }, box, el('label', { for: id }, text)));
+    });
+    return wrap;
+  }
+
+  function renderDoc(doc) {
+    var wrap = el('div', { class: 'wrap panel' });
+    wrap.appendChild(el('div', { class: 'row' }, el('a', { class: 'btn', href: '#' + doc.day }, 'Back to ' + (links[doc.day] ? links[doc.day].textContent : 'the plan'))));
+    wrap.appendChild(el('h2', null, doc.title));
+    var cb = el('button', { type: 'button', class: 'btn' }, 'Booking ');
+    cb.appendChild(el('span', { class: 'ref' }, doc.reference));
+    cb.addEventListener('click', function () { copyText(doc.reference, cb); });
+    wrap.appendChild(el('div', { class: 'row' }, cb));
+    var dl = el('dl', { class: 'facts' });
+    doc.facts.forEach(function (f) { dl.appendChild(el('dt', null, f[0])); dl.appendChild(el('dd', null, f[1])); });
+    wrap.appendChild(dl);
+    if (doc.meeting) {
+      wrap.appendChild(el('h2', null, 'Meeting point'));
+      wrap.appendChild(el('p', null, doc.meeting.text));
+      if (doc.meeting.extra) wrap.appendChild(el('p', null, doc.meeting.extra));
+      if (doc.meeting.mapUrl) wrap.appendChild(el('div', { class: 'row' }, el('a', { class: 'btn', href: doc.meeting.mapUrl, target: '_blank', rel: 'noopener' }, 'Open in maps')));
+    }
+    if (doc.rules && doc.rules.length) {
+      wrap.appendChild(el('h2', null, 'Good to know'));
+      var ul = el('ul', { class: 'plain' });
+      doc.rules.forEach(function (r) { ul.appendChild(el('li', null, r)); });
+      wrap.appendChild(ul);
+    }
+    if (doc.contact) {
+      var c = doc.contact;
+      wrap.appendChild(el('h2', null, 'Contact'));
+      wrap.appendChild(el('p', null, c.note));
+      var crow = el('div', { class: 'row' });
+      if (c.phone) crow.appendChild(el('a', { class: 'btn', href: 'tel:' + c.phone.replace(/\s+/g, '') }, 'Call ' + c.name));
+      if (c.email) crow.appendChild(el('a', { class: 'btn', href: 'mailto:' + c.email }, 'Email ' + c.name));
+      wrap.appendChild(crow);
+    }
+    if (doc.source) wrap.appendChild(el('p', { class: 'status' }, doc.source));
+    return wrap;
+  }
+
+  function defaultKey() {
+    var n = new Date(), iso = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+    var today = data.days.filter(function (d) { return d.date === iso; })[0];
+    return hashFor(today || data.days[0]);
+  }
+  function route() {
+    var key = location.hash.replace('#', '');
+    var doc = (data.documents || []).filter(function (x) { return x.id === key; })[0];
+    var navKey = doc ? doc.day : key;
+    if (!doc && !links[key]) { key = defaultKey(); navKey = key; }
+    Object.keys(links).forEach(function (k) { if (k === navKey) links[k].setAttribute('aria-current', 'page'); else links[k].removeAttribute('aria-current'); });
+    view.textContent = '';
+    if (doc) view.appendChild(renderDoc(doc));
+    else if (key === 'info') view.appendChild(renderInfo());
+    else view.appendChild(renderDay(data.days.filter(function (d) { return hashFor(d) === key; })[0]));
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  var foot = document.getElementById('foot');
+  foot.appendChild(el('p', null, 'Tap a booking code to copy it. ' + t.timeNote));
+  foot.appendChild(el('p', null, 'Opening hours for ideas were checked on 12 December 2026. Recheck them before you rely on them.'));
+}
+
+function showError(e) {
+  var v = document.getElementById('view'); v.textContent = '';
+  var p = document.createElement('p'); p.className = 'wrap panel';
+  p.textContent = 'The trip data could not be read. If you just edited trip.json, look for a missing comma or quote. Details: ' + (e && e.message ? e.message : e);
+  v.appendChild(p);
+}
+
+fetch('trip.json').then(function (r) { if (!r.ok) throw new Error('trip.json: ' + r.status); return r.json(); })
+  .then(boot).catch(showError);
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>

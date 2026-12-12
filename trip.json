@@ -1,0 +1,656 @@
+{
+  "trip": {
+    "title": "Budapest, Christmas 2026",
+    "destination": "Budapest, Hungary",
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-27",
+    "timezone": "Europe/Budapest",
+    "timeNote": "Budapest is 1 hour behind Israel in winter. All times below are local to the place named.",
+    "currency": "HUF",
+    "travelers": [
+      "Peter",
+      "Rony",
+      "Daniel"
+    ]
+  },
+  "lodging": {
+    "name": "7Seasons Apartments Budapest",
+    "address": "Király utca 8, 1061 Budapest, Hungary",
+    "checkIn": "2026-12-24",
+    "checkOut": "2026-12-27",
+    "nights": 3,
+    "nearestMetro": "Bajcsy-Zsilinszky út (250 m walking)",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=7Seasons%20Apartments%20Budapest%2C%20Kir%C3%A1ly%20utca%208%2C%201061%20Budapest",
+    "status": "booked",
+    "pending": [
+      "Check-in time",
+      "How to get the key or door code",
+      "Host phone number"
+    ]
+  },
+  "days": [
+    {
+      "date": "2026-12-24",
+      "weekday": "Thursday",
+      "title": "Arrival and dinner cruise",
+      "dayNotes": [
+        "Dec 24 is a public holiday in Hungary: big supermarkets are closed Dec 24-26 and reopen Sun Dec 27.",
+        "Daytime trams and buses stop around 15:00-16:00 on Dec 24; the metro runs until about 18:00."
+      ],
+      "items": [
+        {
+          "id": "d1-flight-out",
+          "time": "08:00",
+          "status": "booked",
+          "type": "flight",
+          "title": "Flight LY2369 Tel Aviv to Budapest (El Al)",
+          "reference": "YIUB3F",
+          "flight": {
+            "number": "LY2369",
+            "airline": "El Al",
+            "from": {
+              "code": "TLV",
+              "name": "Ben Gurion",
+              "terminal": "3",
+              "time": "08:00"
+            },
+            "to": {
+              "code": "BUD",
+              "name": "Liszt Ferenc",
+              "terminal": "2B",
+              "time": "10:35"
+            }
+          },
+          "seats": {
+            "Peter": "40A",
+            "Daniel": "42D",
+            "Rony": "43C"
+          },
+          "details": "Economy Classic, 1 checked piece each. Last check-in time not shown on the tickets; check the El Al app.",
+          "links": [],
+          "files": [],
+          "notes": []
+        },
+        {
+          "id": "d1-transfer",
+          "status": "suggestion",
+          "type": "transport",
+          "title": "Airport to apartment: 100E Airport Express to Deák Ferenc tér",
+          "details": "About 2,500 HUF per person, tap a contactless card on board. Reported to run 24/7 over the holidays. Walk from Deák tér to Király utca 8; check the route in a map app.",
+          "location": {
+            "name": "Deák Ferenc tér",
+            "address": "Deák Ferenc tér, Budapest",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=De%C3%A1k%20Ferenc%20t%C3%A9r%2C%20Budapest"
+          },
+          "links": [],
+          "files": [],
+          "notes": [
+            "Taxi/Bolt is the alternative (about 11,000-14,500 HUF to the center)."
+          ]
+        },
+        {
+          "id": "d1-checkin",
+          "status": "pending",
+          "type": "lodging",
+          "title": "Check in: 7Seasons Apartments Budapest",
+          "details": "You land at 10:35, before normal check-in time. Ask the host about early check-in or bag storage.",
+          "location": {
+            "name": "7Seasons Apartments Budapest",
+            "address": "Király utca 8, 1061 Budapest",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=7Seasons%20Apartments%20Budapest%2C%20Kir%C3%A1ly%20utca%208%2C%201061%20Budapest"
+          },
+          "links": [],
+          "files": [],
+          "notes": [
+            "Missing: check-in time, key/door-code instructions, host phone."
+          ]
+        },
+        {
+          "id": "d1-groceries",
+          "status": "suggestion",
+          "type": "errand",
+          "title": "Buy water and snacks at a 24/7 shop",
+          "details": "Supermarkets are closed. Manna ABC, Roni ABC and petrol-station shops (OMV, MOL) stay open around the clock.",
+          "links": [],
+          "files": [],
+          "notes": []
+        },
+        {
+          "id": "d1-markets",
+          "status": "suggestion",
+          "type": "sight",
+          "title": "City Hall Park market (Városháza Park), the nearest to the apartment",
+          "details": "About 3-4 minutes on foot from Király utca 8, next to Deák tér. Open daily until 10 January 2027, but its Dec 24 hours are not confirmed. Backups with confirmed hours: Vörösmarty tér 10:00-14:00 (the biggest market) and Advent Basilica 11:00-15:00. Free entry, card payments only.",
+          "location": {
+            "name": "Városháza Park",
+            "address": "Városháza Park, Károly körút, 1052 Budapest",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=V%C3%A1rosh%C3%A1za%20Park%2C%20Budapest"
+          },
+          "links": [],
+          "files": [],
+          "notes": [],
+          "time": "12:30"
+        },
+        {
+          "id": "d1-market-options",
+          "status": "suggestion",
+          "type": "sight",
+          "title": "More market options for Thu 24/12",
+          "details": "All are free to enter. Hours are for this day; check the unconfirmed ones before you go.",
+          "links": [],
+          "files": [],
+          "notes": [
+            "Vörösmarty tér: 10:00-14:00. The biggest and oldest market, about 8 minutes on foot from the apartment.",
+            "Advent Basilica (Szent István tér): 11:00-15:00. Smaller than Vörösmarty tér, but known as the prettiest, about 6 minutes on foot.",
+            "Fashion Street (Deák Ferenc utca): Christmas lights and a big tree, free to walk. It links Deák tér and Vörösmarty tér.",
+            "Buda Castle market (Szentháromság tér): listed as 09:00-20:00 daily, but this is unconfirmed, especially for Dec 24."
+          ]
+        },
+        {
+          "id": "d1-walk",
+          "time": "17:30",
+          "status": "suggestion",
+          "type": "sight",
+          "title": "Evening walk along the Pest riverbank",
+          "details": "Kossuth tér for the Parliament exterior with its Christmas tree and nativity scene (free, open at all hours), then the Shoes on the Danube memorial and the Chain Bridge. End at the cruise dock by 21:15.",
+          "location": {
+            "name": "Kossuth tér (Parliament)",
+            "address": "Kossuth Lajos tér, 1055 Budapest",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kossuth%20Lajos%20t%C3%A9r%2C%20Budapest"
+          },
+          "links": [],
+          "files": [],
+          "notes": [
+            "On Dec 24 trams and buses stop around 15:00-16:00 and the metro runs until about 18:00, so plan this as a walk.",
+            "The Parliament interior is closed Dec 24-26 and opens again on Dec 27.",
+            "Check the walking time on a map and keep a buffer before 21:15."
+          ]
+        },
+        {
+          "id": "d1-cruise",
+          "icon": "boat",
+          "time": "21:15",
+          "endTime": "23:00",
+          "status": "booked",
+          "type": "activity",
+          "title": "Dinner cruise with live music and folk dance show",
+          "reference": "GYGBLG7Z4HZV",
+          "details": "Boarding by 21:15, departs 21:30, ends 23:00. 3 adults, Holiday Tasting Menu with unlimited beer, wine and soft drinks. Operator: Hungaria Koncert Ltd.",
+          "location": {
+            "name": "Akadémia dock 2 (Akadémia 2 ponton)",
+            "address": "Akadémia 2 ponton, Id. Antall József rkp., 1051 Budapest",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Akad%C3%A9mia%202%20ponton%2C%20Id.%20Antall%20J%C3%B3zsef%20rkp.%2C%201051%20Budapest"
+          },
+          "links": [
+            {
+              "label": "Activity page",
+              "url": "https://www.getyourguide.com/budapest-l29/15-hour-danube-cruise-dinner-with-live-music-t1593/"
+            }
+          ],
+          "files": [],
+          "notes": [
+            "Second dock from the Chain Bridge toward the Parliament, Pest side. Look for boats Gróf Széchenyi or Stadt Wien.",
+            "Use the dock name or a map pin: a past guest reported a taxi dropping them about 1 km away.",
+            "Bring some cash for tips.",
+            "Guaranteed window seating: confirm it is on the booking (not shown in the booking summary)."
+          ]
+        },
+        {
+          "id": "d1-return",
+          "time": "23:00",
+          "status": "suggestion",
+          "type": "transport",
+          "title": "Back to the apartment after the cruise",
+          "details": "Metro is closed. Order Bolt/Uber early (waits on Christmas Eve can be 15-25 min) or walk; check the route in a map app.",
+          "links": [],
+          "files": [],
+          "notes": []
+        }
+      ],
+      "landmark": "chain-bridge"
+    },
+    {
+      "date": "2026-12-25",
+      "weekday": "Friday",
+      "title": "Free tour, City Park and skating",
+      "dayNotes": [
+        "Christmas Day: markets open with shorter hours, most museums closed, about a third of central restaurants open."
+      ],
+      "items": [
+        {
+          "id": "d2-tour",
+          "getThere": {
+            "mode": "Walk",
+            "minutes": 6,
+            "distance": "about 450 m",
+            "leaveBy": "09:40",
+            "note": "The walk itself is about 6 minutes; the rest is buffer so you arrive by 09:50. This is an estimate from the map positions, so check it once in a map app.",
+            "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kir%C3%A1ly%20utca%208%2C%201061%20Budapest&destination=47.5008369%2C19.0530889&travelmode=walking"
+          },
+          "time": "10:00",
+          "endTime": "12:00",
+          "status": "booked",
+          "type": "tour",
+          "title": "Just Landed! Welcome to Budapest Free Tour",
+          "reference": "56320-20261212093547-868",
+          "details": "English, about 2 hours, 3 adults. Provider: Zsanett (FREETOUR.com). Pay-what-you-wish tour: bring cash or card for the tip.",
+          "location": {
+            "name": "St. Stephen’s Basilica, main entrance",
+            "address": "Szent István tér, 1051 Budapest",
+            "lat": 47.5008369,
+            "lng": 19.0530889,
+            "mapUrl": "https://www.google.com/maps/place/47.5008369,19.0530889/@47.5008369,19.0530889,20z"
+          },
+          "links": [],
+          "files": [],
+          "notes": [
+            "Meet in front of the Basilica’s main entrance, by the square where California Coffee is. Look for the LIGHT BLUE UMBRELLA.",
+            "Arrive 10 minutes early."
+          ]
+        },
+        {
+          "id": "d2-lunch",
+          "time": "12:00",
+          "status": "suggestion",
+          "type": "food",
+          "title": "Lunch at the Vörösmarty tér market (the biggest)",
+          "details": "Open 12:00-18:00 on Dec 25, so you can go right after the tour ends at about 12:00. It is a 5-10 minute walk from the Basilica. Free entry, card payments only.",
+          "location": {
+            "name": "Vörösmarty tér",
+            "address": "Vörösmarty tér, 1051 Budapest",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=V%C3%B6r%C3%B6smarty%20t%C3%A9r%2C%20Budapest"
+          },
+          "links": [],
+          "files": [],
+          "notes": []
+        },
+        {
+          "id": "d2-market-options",
+          "status": "suggestion",
+          "type": "sight",
+          "title": "More market options for Fri 25/12",
+          "details": "All are free to enter. Hours are for this day; check the unconfirmed ones before you go.",
+          "links": [],
+          "files": [],
+          "notes": [
+            "Advent Basilica: 11:00-20:00, with a light show on the Basilica facade from 17:30. The free tour starts right here.",
+            "City Hall Park and Deák tér (the market you visit on Dec 24): open daily, Dec 25 hours not confirmed.",
+            "Buda Castle market (Szentháromság tér): listed as 09:00-20:00 daily (unconfirmed).",
+            "VarázsLiget in City Park, next to the skating: listed Fri-Sun 10:00-21:00 (unconfirmed). Past editions had an illuminated woodland, a carousel and a small train; rides may cost extra."
+          ]
+        },
+        {
+          "id": "d2-andrassy",
+          "time": "13:15",
+          "status": "suggestion",
+          "type": "sight",
+          "title": "Option: walk Andrássy út to City Park instead of the metro",
+          "details": "Budapest’s grand main boulevard (UNESCO World Heritage). It runs about 2.5 km from near the Basilica, past the Opera House and Oktogon, to Heroes' Square. Allow about 35-40 minutes plus stops, so you arrive in City Park in time for skating at 16:00.",
+          "location": {
+            "name": "Andrássy út",
+            "address": "Andrássy út, Budapest",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Andr%C3%A1ssy%20%C3%BAt%2C%20Budapest"
+          },
+          "links": [],
+          "files": [],
+          "notes": [
+            "Leave after lunch at Vörösmarty tér, around 13:15.",
+            "Shops and museums are closed on Christmas Day, so you see the buildings from outside, and it should be quiet.",
+            "If it is too cold, walk part of it and take the M1 (yellow line) from Oktogon or another station on the avenue; the metro runs underneath."
+          ]
+        },
+        {
+          "id": "d2-afternoon",
+          "status": "suggestion",
+          "type": "sight",
+          "title": "City Park: Heroes' Square and Vajdahunyad Castle",
+          "details": "Take the M1 (yellow line) from Deák tér toward Hősök tere. Outdoor sights, free. Skating starts at 16:00 in the same park.",
+          "links": [],
+          "files": [],
+          "notes": [
+            "Széchenyi thermal bath is inside City Park: open 10:00-20:00 on Dec 25, about 13,200-14,800 HUF per person, minimum age 14.",
+            "Buda Castle and Fisherman’s Bastion are planned for Dec 26."
+          ],
+          "time": "14:00",
+          "location": {
+            "name": "Heroes' Square and Vajdahunyad Castle",
+            "address": "Hősök tere, 1146 Budapest",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=H%C5%91s%C3%B6k%20tere%2C%20Budapest"
+          }
+        },
+        {
+          "id": "d2-skating",
+          "icon": "skate",
+          "time": "16:00",
+          "status": "suggestion",
+          "type": "activity",
+          "title": "Ice skating at City Park Ice Rink (Városligeti Műjégpálya)",
+          "details": "Holiday session on Dec 25: 16:00-20:00 (the ice is closed 14:00-16:00 for resurfacing). Not booked: buy tickets at the rink or check the official site. Price is approximate: about 4,500 HUF entry plus 3,500 HUF skate rental per person (about 24,000 HUF for three with rentals); 2026/27 prices were not yet published.",
+          "location": {
+            "name": "City Park Ice Rink, next to Vajdahunyad Castle",
+            "address": "Olof Palme sétány 5, 1146 Budapest",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=City%20Park%20Ice%20Rink%20Budapest"
+          },
+          "links": [
+            {
+              "label": "Official site",
+              "url": "https://mujegpalya.hu/"
+            }
+          ],
+          "files": [],
+          "notes": [
+            "Getting there: M1 (yellow line) from Deák tér toward Hősök tere or Széchenyi fürdő. Check the holiday metro timetable.",
+            "Bring gloves and a hat; rental skates are available at the rink.",
+            "Check the rink is open and the ice is in good condition before you go (weather can affect it)."
+          ]
+        },
+        {
+          "id": "d2-dinner",
+          "status": "pending",
+          "type": "food",
+          "title": "Dinner (not booked)",
+          "details": "Skating ends around 18:00-19:00. Only about a third of central restaurants are open on Dec 25. Book ahead.",
+          "links": [],
+          "files": [],
+          "notes": []
+        }
+      ],
+      "landmark": "basilica"
+    },
+    {
+      "date": "2026-12-26",
+      "weekday": "Saturday",
+      "title": "Jewish Quarter tour and Castle Hill",
+      "dayNotes": [
+        "Second day of Christmas: markets open 11:00/12:00 to 18:00-20:00; the quarter’s cafés and bars start to reopen."
+      ],
+      "items": [
+        {
+          "id": "d3-tour",
+          "getThere": {
+            "mode": "Walk",
+            "minutes": 6,
+            "distance": "about 400 m",
+            "leaveBy": "10:10",
+            "note": "The walk itself is about 6 minutes; the rest is buffer so you arrive by 10:20. The meeting point is by the Ferris wheel in Erzsébet tér, very close to the apartment. This is an estimate from the map positions, so check it once in a map app.",
+            "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kir%C3%A1ly%20utca%208%2C%201061%20Budapest&destination=47.4981503%2C19.0520441&travelmode=walking"
+          },
+          "icon": "magen-david",
+          "time": "10:30",
+          "endTime": "12:30",
+          "status": "booked",
+          "type": "tour",
+          "title": "Budapest Jewish Quarter Guided Tour",
+          "reference": "BK-LDSDM3",
+          "details": "English, about 2 hours, 3 adults. Pay-as-you-wish. Guide company: TripToBudapest (booked through Walkative). Arrive by 10:20.",
+          "location": {
+            "name": "Erzsébet tér, near the Budapest Eye, next to the fountain in the park",
+            "address": "Erzsébet tér, 1051 Budapest",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Erzs%C3%A9bet%20t%C3%A9r%2C%20Budapest"
+          },
+          "contact": {
+            "name": "TripToBudapest",
+            "phone": "+36 20 340 9217",
+            "email": "info@triptobudapest.hu"
+          },
+          "links": [],
+          "files": [
+            {
+              "label": "View confirmation",
+              "view": "doc-bk-ldsdm3"
+            }
+          ],
+          "notes": [
+            "Nearest metro: Deák tér (M1).",
+            "Cancel or change using the confirmation email if you cannot attend.",
+            "Saturday: synagogue interiors are usually closed to visitors; ask the guide what the tour includes."
+          ]
+        },
+        {
+          "id": "d3-afternoon",
+          "status": "suggestion",
+          "type": "sight",
+          "title": "Castle Hill: Fisherman’s Bastion and Matthias Church",
+          "details": "The castle courtyards and the lower terraces of the Bastion are open around the clock and free. Walk back over the Chain Bridge at sunset (about 16:00). The church interior hours are not confirmed, so check before you go.",
+          "links": [],
+          "files": [],
+          "notes": [
+            "Fit this around your dinner time, which is still missing.",
+            "Other options: Vörösmarty tér market (12:00-18:00), Széchenyi bath (10:00-20:00, minimum age 14), or Nutcracker at the Opera (resumes Dec 26, sells out).",
+            "Szimpla Kert ruin bar (Kazinczy utca 14) is next to the Jewish Quarter if you want a warm stop after the tour.",
+            "Buda Castle Christmas market (Szentháromság tér): its 2026 dates and holiday hours were not confirmed, so check that it is running."
+          ],
+          "time": "14:00",
+          "location": {
+            "name": "Fisherman’s Bastion",
+            "address": "Szentháromság tér, 1014 Budapest",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Fisherman%27s%20Bastion%20Budapest"
+          }
+        },
+        {
+          "id": "d3-market-options",
+          "status": "suggestion",
+          "type": "sight",
+          "title": "More market options for Sat 26/12",
+          "details": "All are free to enter. Hours are for this day; check the unconfirmed ones before you go.",
+          "links": [],
+          "files": [],
+          "notes": [
+            "Buda Castle market (Szentháromság tér), beside Matthias Church: listed as 09:00-20:00 daily (unconfirmed). It fits the Castle Hill walk.",
+            "Advent Basilica: 11:00-20:00, light show from 17:30. A good evening stop.",
+            "Vörösmarty tér: 12:00-18:00. The biggest market, close to the end of the Jewish Quarter tour.",
+            "VarázsLiget in City Park: listed Fri-Sun 10:00-21:00 (unconfirmed).",
+            "City Hall Park and Deák tér: open daily, Dec 26 hours not confirmed."
+          ]
+        },
+        {
+          "id": "d3-dinner",
+          "status": "pending",
+          "type": "food",
+          "title": "Dinner (booked, confirmation to add)",
+          "details": "Restaurant, time, address and booking reference missing.",
+          "links": [],
+          "files": [],
+          "notes": []
+        }
+      ],
+      "landmark": "synagogue"
+    },
+    {
+      "date": "2026-12-27",
+      "weekday": "Sunday",
+      "title": "Shopping and flight home",
+      "dayNotes": [
+        "Shops and supermarkets reopen today."
+      ],
+      "items": [
+        {
+          "id": "d4-checkout",
+          "status": "booked",
+          "type": "lodging",
+          "title": "Check out and leave bags at the apartment",
+          "details": "Ask the host in advance to keep your bags until the afternoon.",
+          "location": {
+            "name": "7Seasons Apartments Budapest",
+            "address": "Király utca 8, 1061 Budapest",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=7Seasons%20Apartments%20Budapest%2C%20Kir%C3%A1ly%20utca%208%2C%201061%20Budapest"
+          },
+          "links": [],
+          "files": [],
+          "notes": [
+            "Missing: check-out time."
+          ]
+        },
+        {
+          "id": "d4-free",
+          "status": "suggestion",
+          "type": "sight",
+          "title": "Shopping day (the girls decide)",
+          "details": "Shops and supermarkets reopen today. Plan to be back at the apartment by about 15:30 to collect your bags.",
+          "links": [],
+          "files": [],
+          "notes": [
+            "Only if there is time: the Dohány Street Synagogue complex is open on Sunday 10:00-16:00 (last entry one hour before closing, tour included), a few minutes' walk from the apartment.",
+            "The Parliament tour is open on Dec 27 but needs a booking in advance (non-EU about 8,000 HUF per person, sells out)."
+          ]
+        },
+        {
+          "id": "d4-vaci",
+          "status": "suggestion",
+          "type": "sight",
+          "title": "Suggestion: Váci utca and Fashion Street",
+          "details": "Váci utca is Budapest’s main pedestrian shopping street. It starts at Vörösmarty tér, about 8 minutes on foot from the apartment, and runs south for about 1.2 km. Fashion Street (Deák Ferenc utca) links Deák tér to Vörösmarty tér on the way.",
+          "location": {
+            "name": "Váci utca",
+            "address": "Váci utca, 1052 Budapest",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=V%C3%A1ci%20utca%2C%20Budapest"
+          },
+          "links": [],
+          "files": [],
+          "notes": [
+            "Shops reopen on Dec 27 after three holiday days. Sunday opening hours vary, so check each shop.",
+            "Malls such as Westend (by Nyugati station) and Arena Mall (near Keleti station) are reported to reopen on the morning of Dec 27.",
+            "The girls decide the plan for the day; this is one easy walkable option close to the apartment."
+          ]
+        },
+        {
+          "id": "d4-market-options",
+          "status": "suggestion",
+          "type": "sight",
+          "title": "More market options for Sun 27/12",
+          "details": "All are free to enter. Hours are for this day; check the unconfirmed ones before you go.",
+          "links": [],
+          "files": [],
+          "notes": [
+            "Advent Basilica: Sunday 11:00-22:00.",
+            "Vörösmarty tér: Sunday 11:00-21:00. Its craft stalls run until Dec 28.",
+            "City Hall Park and Deák tér: open daily, hours not confirmed.",
+            "Buda Castle market (Szentháromság tér): listed as 09:00-20:00 daily (unconfirmed)."
+          ]
+        },
+        {
+          "id": "d4-to-airport",
+          "time": "16:30",
+          "status": "suggestion",
+          "type": "transport",
+          "title": "Leave for the airport (100E from Deák Ferenc tér)",
+          "details": "El Al usually asks passengers to arrive about 3 hours before departure; confirm in the El Al app. 100E costs about 2,500 HUF per person.",
+          "location": {
+            "name": "Deák Ferenc tér",
+            "address": "Deák Ferenc tér, Budapest",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=De%C3%A1k%20Ferenc%20t%C3%A9r%2C%20Budapest"
+          },
+          "links": [],
+          "files": [],
+          "notes": []
+        },
+        {
+          "id": "d4-flight-back",
+          "time": "20:40",
+          "status": "booked",
+          "type": "flight",
+          "title": "Flight LY2368 Budapest to Tel Aviv (El Al)",
+          "reference": "YIUB3F",
+          "flight": {
+            "number": "LY2368",
+            "airline": "El Al",
+            "from": {
+              "code": "BUD",
+              "name": "Liszt Ferenc",
+              "terminal": "2B",
+              "time": "20:40"
+            },
+            "to": {
+              "code": "TLV",
+              "name": "Ben Gurion",
+              "terminal": "3",
+              "time": "00:50",
+              "date": "2026-12-28"
+            }
+          },
+          "seats": {
+            "Peter": "45K",
+            "Daniel": "45J",
+            "Rony": "45H"
+          },
+          "details": "Economy Classic, 1 checked piece each. Lands in Tel Aviv at 00:50 on 28 Dec (Israel time).",
+          "links": [],
+          "files": [],
+          "notes": []
+        }
+      ],
+      "landmark": "parliament"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-bk-ldsdm3",
+      "day": "sat-26",
+      "title": "Jewish Quarter tour: confirmation",
+      "reference": "BK-LDSDM3",
+      "facts": [
+        [
+          "Tour",
+          "Budapest Jewish Quarter Guided Tour"
+        ],
+        [
+          "Date",
+          "Saturday 26 December 2026"
+        ],
+        [
+          "Start time",
+          "10:30"
+        ],
+        [
+          "Duration",
+          "2 hours"
+        ],
+        [
+          "Language",
+          "English"
+        ],
+        [
+          "Guests",
+          "3 adults"
+        ],
+        [
+          "Guide",
+          "TripToBudapest"
+        ],
+        [
+          "Booked under",
+          "Peter Paneah"
+        ]
+      ],
+      "meeting": {
+        "text": "Erzsébet tér (Elisabeth Square), near the Budapest Eye Ferris wheel, next to the fountain in the park.",
+        "extra": "Nearest metro stations: Deák Ferenc tér and Metrólejáró, both on the M1 line.",
+        "mapUrl": "https://www.google.com/maps/search/?api=1&query=Erzs%C3%A9bet%20t%C3%A9r%2C%20Budapest"
+      },
+      "rules": [
+        "Pay what you wish: the tour has no fixed price, and you decide the tip at the end.",
+        "Arrive 10 minutes early so you can find the guide.",
+        "If you cannot come, change or cancel the booking so the guide does not wait for you.",
+        "The tour runs in most weather, including rain, snow and cold, so dress for it."
+      ],
+      "contact": {
+        "name": "TripToBudapest",
+        "phone": "+36 20 340 9217",
+        "email": "info@triptobudapest.hu",
+        "note": "The tour is run by the partner company TripToBudapest. To change or cancel the booking, use the link in the original confirmation email. For any other problem, contact them directly."
+      },
+      "source": "Rebuilt from the Walkative confirmation email. The original email is the official copy."
+    }
+  ],
+  "openItems": [
+    "Apartment: check-in time, key/door-code instructions, check-out time, host phone",
+    "Dec 25 dinner: not booked",
+    "Dec 26 dinner: restaurant, time, address, booking reference",
+    "Cruise: confirm the guaranteed window seats are on the booking",
+    "Save the cruise voucher and tour confirmations as PDFs or screenshots on each phone",
+    "Dec 25: check City Park rink ticket prices and that it is open before going",
+    "Dec 27: shopping plan is up to the girls (optional: Dohány Synagogue or a Parliament tour, both need tickets bought in advance)"
+  ],
+  "photo": "photo.jpg",
+  "inbox": []
+}

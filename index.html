@@ -19,7 +19,7 @@
 <style>
 :root {
   --bg: #F5F6F8; --surface: #FFFFFF; --ink: #14233B; --muted: #586277; --line: #D7DCE5;
-  --yellow: #F2C200; --on-yellow: #14233B; --bar: #F5F6F8; --link: #0B4FA8;
+  --yellow: #F2C200; --on-yellow: #14233B; --bar: #F5F6F8; --link: #0B4FA8; --done-bg: #DDF3E2;
   --display: 'Barlow Condensed', 'Arial Narrow', sans-serif-condensed, system-ui, sans-serif;
   --body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color-scheme: light;
@@ -30,12 +30,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0D1524; --surface: #16213A; --ink: #EDF1F8; --muted: #A3AEC4; --line: #2B3A57;
-    --bar: #0D1524; --link: #8DB8FF; color-scheme: dark;
+    --bar: #0D1524; --link: #8DB8FF; --done-bg: #173A2A; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0D1524; --surface: #16213A; --ink: #EDF1F8; --muted: #A3AEC4; --line: #2B3A57;
-  --bar: #0D1524; --link: #8DB8FF; color-scheme: dark;
+  --bar: #0D1524; --link: #8DB8FF; --done-bg: #173A2A; color-scheme: dark;
 }
 html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem); }
 *, *::before, *::after { box-sizing: border-box; }
@@ -94,6 +94,12 @@ nav.days a[aria-current="page"] { background: var(--yellow); color: var(--on-yel
 .main > .dot { position: absolute; left: -0.5rem; top: 1.2rem; box-shadow: 0 0 0 4px var(--bg); }
 .main h3 { font: 700 1.3rem/1.15 var(--display); margin: 0 0 0.15rem; letter-spacing: 0.01em; }
 .status { margin: 0 0 0.4rem; font-size: 0.88rem; color: var(--muted); }
+.checkin { min-height: 44px; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0 0.95rem; margin: 0 0 0.5rem; border: 2px solid var(--ink); border-radius: 6px; background: var(--surface); color: var(--ink); font: 700 0.98rem var(--body); cursor: pointer; }
+.checkin[aria-pressed="true"] { background: #1F7A3E; border-color: #1F7A3E; color: #FFFFFF; }
+.checkin[aria-pressed="true"]::before { content: "\2713"; }
+.item.done { background: var(--done-bg); border-radius: 8px; }
+.item.done .main { border-left-color: #1F7A3E; border-bottom-color: transparent; }
+.item.done .main > .dot { box-shadow: 0 0 0 4px var(--done-bg); }
 .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
 .head > div:first-child { min-width: 0; }
 .badge { flex: 0 0 auto; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--yellow); color: var(--on-yellow); display: flex; align-items: center; justify-content: center; }
@@ -150,7 +156,7 @@ footer p { margin: 0 0 0.3rem; }
 <main id="view" aria-live="polite"></main>
 <footer><div class="wrap" id="foot"></div></footer>
 <script>
-var APP_VERSION = '1.0';
+var APP_VERSION = '1.1';
 
 function boot(data) {
   var LANDMARKS = {"chain-bridge": "<svg viewBox=\"0 0 320 70\" preserveAspectRatio=\"xMidYMax meet\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><rect x=\"0\" y=\"56\" width=\"320\" height=\"3\"/><path fill-rule=\"evenodd\" d=\"M86 59V14H100V59ZM90 59V46a3 3 0 0 1 6 0V59Z\"/><path fill-rule=\"evenodd\" d=\"M220 59V14H234V59ZM224 59V46a3 3 0 0 1 6 0V59Z\"/><path d=\"M84 14H102L93 5ZM218 14H236L227 5Z\"/><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M0 54Q60 50 93 12\"/><path d=\"M93 12Q160 58 227 12\"/><path d=\"M227 12Q260 50 320 54\"/><path stroke-width=\"1\" d=\"M8 53.3V56M16 52.3V56M24 50.8V56M32 49.0V56M40 46.6V56M48 43.7V56M56 40.2V56M64 36.0V56M72 30.9V56M80 24.8V56M101 17.2V56M109 21.7V56M117 25.5V56M125 28.7V56M133 31.3V56M141 33.2V56M149 34.4V56M157 35.0V56M165 34.9V56M173 34.1V56M181 32.7V56M189 30.7V56M197 28.0V56M205 24.6V56M213 20.6V56M221 15.9V56M236 21.3V56M244 28.0V56M252 33.6V56M260 38.2V56M268 42.1V56M276 45.2V56M284 47.9V56M292 49.9V56M300 51.6V56M308 52.8V56M316 53.7V56\"/></g><path d=\"M0 67 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".55\"/></svg>", "basilica": "<svg viewBox=\"0 0 320 70\" preserveAspectRatio=\"xMidYMax meet\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><rect x=\"76\" y=\"52\" width=\"168\" height=\"16\"/><rect x=\"96\" y=\"42\" width=\"128\" height=\"12\"/><path d=\"M126 44H194L160 30Z\"/><rect x=\"100\" y=\"24\" width=\"16\" height=\"20\"/><rect x=\"204\" y=\"24\" width=\"16\" height=\"20\"/><path d=\"M100 24A8 8 0 0 1 116 24ZM204 24A8 8 0 0 1 220 24Z\"/><path stroke=\"currentColor\" stroke-width=\"1.5\" d=\"M108 16V9M212 16V9\"/><rect x=\"140\" y=\"26\" width=\"40\" height=\"18\"/><path d=\"M138 26A22 18 0 0 1 182 26Z\"/><rect x=\"157\" y=\"1\" width=\"6\" height=\"9\"/><path d=\"M0 67 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".55\"/></svg>", "synagogue": "<svg viewBox=\"0 0 320 70\" preserveAspectRatio=\"xMidYMax meet\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><rect x=\"112\" y=\"34\" width=\"96\" height=\"34\"/><path d=\"M112 34L160 18L208 34Z\"/><circle cx=\"160\" cy=\"42\" r=\"8\" fill=\"var(--yellow)\"/><circle cx=\"160\" cy=\"42\" r=\"4\" fill=\"currentColor\"/><rect x=\"92\" y=\"26\" width=\"24\" height=\"42\"/><rect x=\"204\" y=\"26\" width=\"24\" height=\"42\"/><path d=\"M92 26C88 18 96 12 104 2C112 12 120 18 116 26ZM204 26C200 18 208 12 216 2C224 12 232 18 228 26Z\"/><path stroke=\"currentColor\" stroke-width=\"1.5\" d=\"M104 2V0M216 2V0\"/><rect x=\"102\" y=\"34\" width=\"4\" height=\"12\" fill=\"var(--yellow)\"/><rect x=\"214\" y=\"34\" width=\"4\" height=\"12\" fill=\"var(--yellow)\"/><rect x=\"128\" y=\"52\" width=\"5\" height=\"14\" fill=\"var(--yellow)\"/><rect x=\"187\" y=\"52\" width=\"5\" height=\"14\" fill=\"var(--yellow)\"/><rect x=\"157.5\" y=\"54\" width=\"5\" height=\"14\" fill=\"var(--yellow)\"/><path d=\"M0 67 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".55\"/></svg>", "parliament": "<svg viewBox=\"0 0 320 70\" preserveAspectRatio=\"xMidYMax meet\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><rect x=\"30\" y=\"50\" width=\"260\" height=\"18\"/><path d=\"M34 50h4l-2 -7ZM44 50h4l-2 -7ZM54 50h4l-2 -7ZM64 50h4l-2 -7ZM74 50h4l-2 -7ZM84 50h4l-2 -7ZM94 50h4l-2 -7ZM104 50h4l-2 -7ZM114 50h4l-2 -7ZM124 50h4l-2 -7ZM134 50h4l-2 -7ZM144 50h4l-2 -7ZM154 50h4l-2 -7ZM164 50h4l-2 -7ZM174 50h4l-2 -7ZM184 50h4l-2 -7ZM194 50h4l-2 -7ZM204 50h4l-2 -7ZM214 50h4l-2 -7ZM224 50h4l-2 -7ZM234 50h4l-2 -7ZM244 50h4l-2 -7ZM254 50h4l-2 -7ZM264 50h4l-2 -7ZM274 50h4l-2 -7ZM284 50h4l-2 -7Z\"/><path d=\"M30 42H52L41 26ZM268 42H290L279 26ZM82 38H98L90 20ZM222 38H238L230 20Z\"/><rect x=\"136\" y=\"30\" width=\"48\" height=\"20\"/><path d=\"M136 30C136 14 148 10 160 4C172 10 184 14 184 30Z\"/><path stroke=\"currentColor\" stroke-width=\"1.5\" d=\"M160 4V0\"/><rect x=\"36\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"48\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"60\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"72\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"84\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"96\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"108\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"120\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"132\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"144\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"156\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"168\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"180\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"192\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"204\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"216\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"228\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"240\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"252\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"264\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><rect x=\"276\" y=\"56\" width=\"4\" height=\"8\" fill=\"var(--yellow)\"/><path d=\"M0 67 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".55\"/></svg>"};
@@ -234,9 +240,10 @@ function boot(data) {
     } else {
       when.appendChild(el('div', { class: 'a' }, 'Any time'));
     }
-    var head = el('div', { class: 'head' }, el('div', null,
+    var titleBox = el('div', null,
       el('h3', null, it.title),
-      el('p', { class: 'status ' + it.status }, statusText(it.status))));
+      el('p', { class: 'status ' + it.status }, statusText(it.status)));
+    var head = el('div', { class: 'head' }, titleBox);
     if (it.icon && ICONS[it.icon]) {
       var badge = el('div', { class: 'badge', 'aria-hidden': 'true' });
       badge.innerHTML = ICONS[it.icon];
@@ -305,7 +312,17 @@ function boot(data) {
       it.notes.forEach(function (n) { ul.appendChild(el('li', null, n)); });
       main.appendChild(el('details', { class: 'notes' }, el('summary', null, 'Notes (' + it.notes.length + ')'), ul));
     }
-    return el('li', { class: 'item' }, when, main);
+    var done = store('budapest-done-' + it.id) === '1';
+    var li = el('li', { class: 'item' + (done ? ' done' : '') }, when, main);
+    var cb = el('button', { type: 'button', class: 'checkin', 'aria-pressed': done ? 'true' : 'false' }, done ? 'Checked in' : 'Check in');
+    cb.addEventListener('click', function () {
+      var on = li.classList.toggle('done');
+      cb.setAttribute('aria-pressed', on ? 'true' : 'false');
+      cb.textContent = on ? 'Checked in' : 'Check in';
+      store('budapest-done-' + it.id, on ? '1' : '0');
+    });
+    titleBox.appendChild(cb);
+    return li;
   }
 
   function skyline(key) {

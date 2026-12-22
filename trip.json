@@ -218,6 +218,39 @@
       ],
       "items": [
         {
+          "id": "d2-breakfast",
+          "time": "08:00",
+          "status": "booked",
+          "type": "food",
+          "title": "Breakfast: reservation at Twentysix Budapest",
+          "reference": "#0991",
+          "details": "Booked for 08:00 for 3 people through Asztalfoglalas.com, seating area: main dining room (Fővendégtér).",
+          "location": {
+            "name": "Twentysix Budapest Restaurant",
+            "address": "Király utca 26, 1061 Budapest",
+            "lat": 47.4995792,
+            "lng": 19.0587484,
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Twentysix%20Budapest%20Restaurant%2C%20Kir%C3%A1ly%20utca%2026%2C%20Budapest"
+          },
+          "contact": {
+            "name": "Twentysix Budapest",
+            "phone": "+36 70 395 6129"
+          },
+          "getThere": {
+            "mode": "Walk",
+            "minutes": 4,
+            "distance": "about 250 m",
+            "leaveBy": "07:50",
+            "note": "It is on the same street as the apartment (Király utca 26, the apartment is at number 8). This is an estimate from the map positions, so check it once in a map app.",
+            "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kir%C3%A1ly%20utca%208%2C%201061%20Budapest&destination=47.4995792%2C19.0587484&travelmode=walking"
+          },
+          "links": [],
+          "files": [],
+          "notes": [
+            "The free tour starts at 10:00 at St. Stephen's Basilica, about 6-7 minutes on foot from the restaurant. Leave the restaurant by 09:40 at the latest."
+          ]
+        },
+        {
           "id": "d2-tour",
           "getThere": {
             "mode": "Walk",

@@ -241,13 +241,13 @@
             "minutes": 4,
             "distance": "about 250 m",
             "leaveBy": "07:50",
-            "note": "It is on the same street as the apartment (Király utca 26, the apartment is at number 8). This is an estimate from the map positions, so check it once in a map app.",
+            "note": "Leave at 07:50: the walk takes about 4 minutes, so you arrive around 07:54, 6 minutes before the 08:00 reservation. It is on the same street as the apartment (Király utca 26, the apartment is at number 8). This is an estimate from the map positions, so check it once in a map app.",
             "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kir%C3%A1ly%20utca%208%2C%201061%20Budapest&destination=47.4995792%2C19.0587484&travelmode=walking"
           },
           "links": [],
           "files": [],
           "notes": [
-            "The free tour starts at 10:00 at St. Stephen's Basilica, about 6-7 minutes on foot from the restaurant. Leave the restaurant by 09:40 at the latest."
+            "The free tour starts at 10:00 at St. Stephen’s Basilica, about 6-7 minutes on foot from the restaurant. Leave the restaurant by 09:40 at the latest."
           ]
         },
         {
@@ -257,7 +257,7 @@
             "minutes": 6,
             "distance": "about 450 m",
             "leaveBy": "09:40",
-            "note": "The walk itself is about 6 minutes; the rest is buffer so you arrive by 09:50. This is an estimate from the map positions, so check it once in a map app.",
+            "note": "Leave at 09:40: the walk takes about 6 minutes, so you arrive around 09:46, 4 minutes before the 09:50 arrival time the guide asks for. This is an estimate from the map positions, so check it once in a map app.",
             "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kir%C3%A1ly%20utca%208%2C%201061%20Budapest&destination=47.5008369%2C19.0530889&travelmode=walking"
           },
           "time": "10:00",
@@ -374,18 +374,42 @@
           "notes": [
             "Getting there: M1 (yellow line) from Deák tér toward Hősök tere or Széchenyi fürdő. Check the holiday metro timetable.",
             "Bring gloves and a hat; rental skates are available at the rink.",
-            "Check the rink is open and the ice is in good condition before you go (weather can affect it)."
+            "Check the rink is open and the ice is in good condition before you go (weather can affect it).",
+            "Dinner is at 19:00 at ISSEI, so plan to finish skating by about 17:30."
           ]
         },
         {
           "id": "d2-dinner",
-          "status": "pending",
+          "time": "19:00",
+          "status": "booked",
           "type": "food",
-          "title": "Dinner (not booked)",
-          "details": "Skating ends around 18:00-19:00. Only about a third of central restaurants are open on Dec 25. Book ahead.",
+          "title": "Dinner: reservation at ISSEI Skybar & Restaurant",
+          "details": "Reservation for 3 at 19:00 (Budapest time), booked through the restaurant’s confirmation email.",
+          "location": {
+            "name": "ISSEI Skybar & Restaurant",
+            "address": "Szent István tér 13-14, 1051 Budapest",
+            "lat": 47.5016139,
+            "lng": 19.0538475,
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=ISSEI%20Skybar%20%26%20Restaurant%2C%20Szent%20Istv%C3%A1n%20t%C3%A9r%2013-14%2C%20Budapest"
+          },
+          "contact": {
+            "name": "ISSEI",
+            "phone": "+36 70 518 9739"
+          },
+          "getThere": {
+            "mode": "Walk",
+            "minutes": 7,
+            "distance": "about 550 m",
+            "leaveBy": "18:45",
+            "note": "Leave at 18:45: the walk takes about 7 minutes, so you arrive around 18:52, 8 minutes before the 19:00 reservation. This is an estimate from the map positions, so check it once in a map app.",
+            "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kir%C3%A1ly%20utca%208%2C%201061%20Budapest&destination=47.5016139%2C19.0538475&travelmode=walking"
+          },
           "links": [],
           "files": [],
-          "notes": []
+          "notes": [
+            "Rooftop restaurant right next to St. Stephen’s Basilica, where the free tour starts.",
+            "Skating should end by about 17:30, so you have time to get back, change and walk over for 19:00."
+          ]
         }
       ],
       "landmark": "basilica"
@@ -405,7 +429,7 @@
             "minutes": 6,
             "distance": "about 400 m",
             "leaveBy": "10:10",
-            "note": "The walk itself is about 6 minutes; the rest is buffer so you arrive by 10:20. The meeting point is by the Ferris wheel in Erzsébet tér, very close to the apartment. This is an estimate from the map positions, so check it once in a map app.",
+            "note": "Leave at 10:10: the walk takes about 6 minutes, so you arrive around 10:16, 4 minutes before the 10:20 arrival time the guide asks for. The meeting point is by the Ferris wheel in Erzsébet tér, very close to the apartment. This is an estimate from the map positions, so check it once in a map app.",
             "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kir%C3%A1ly%20utca%208%2C%201061%20Budapest&destination=47.4981503%2C19.0520441&travelmode=walking"
           },
           "icon": "magen-david",
@@ -500,12 +524,13 @@
             "minutes": 12,
             "distance": "about 900 m",
             "leaveBy": "18:40",
-            "note": "The walk itself is about 12 minutes; the rest is buffer so you arrive by 18:55. This is an estimate from the map positions, so check it once in a map app.",
+            "note": "Leave at 18:40: the walk takes about 12 minutes, so you arrive around 18:52, 8 minutes before the 19:00 reservation. This is an estimate from the map positions, so check it once in a map app.",
             "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kir%C3%A1ly%20utca%208%2C%201061%20Budapest&destination=47.5002927%2C19.0476861&travelmode=walking"
           },
           "links": [],
           "files": [],
           "notes": [
+            "Check the time in the restaurant’s email: calendar apps show Israel time (GMT+2) and Budapest is one hour behind, so the local time may be 18:00.",
             "Your calendar has a reminder 30 minutes before.",
             "It is a few minutes from the Basilica and close to the Chain Bridge, so you can walk down from Castle Hill over the bridge and be there on time."
           ]
@@ -701,12 +726,11 @@
   ],
   "openItems": [
     "Apartment: check-in time, key/door-code instructions, check-out time, host phone",
-    "Dec 25 dinner: not booked",
     "Cruise: confirm the guaranteed window seats are on the booking",
     "Save the cruise voucher and tour confirmations as PDFs or screenshots on each phone",
     "Dec 25: check City Park rink ticket prices and that it is open before going",
     "Dec 27: shopping plan is up to the girls (optional: Dohány Synagogue or a Parliament tour, both need tickets bought in advance)",
-    "Dec 26 dinner at Tokio: check that the table is for 3 (the calendar entry does not say)"
+    "Dec 26 dinner at Tokio: check the local time (the calendar shows 19:00, which may be Israel time, so 18:00 in Budapest) and that the table is for 3"
   ],
   "photo": "photo.jpg",
   "inbox": []

@@ -423,6 +423,45 @@
       ],
       "items": [
         {
+          "id": "d3-breakfast",
+          "time": "09:00",
+          "status": "pending",
+          "type": "food",
+          "title": "Breakfast: Centrál Grand Café",
+          "details": "Table booked on the café’s online reservation page for 09:00. No confirmation number yet: the confirmation should arrive by email, so check your inbox and add the number here. Classic grand café in Károlyi utca; it opens at 09:00 on Saturdays.",
+          "location": {
+            "name": "Centrál Grand Cafe & Bar",
+            "address": "Károlyi utca 9, 1053 Budapest",
+            "lat": 47.491985,
+            "lng": 19.056884,
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Centr%C3%A1l%20Grand%20Cafe%20%26%20Bar%2C%20K%C3%A1rolyi%20utca%209%2C%20Budapest"
+          },
+          "contact": {
+            "name": "Centrál",
+            "phone": "+36 30 945 8058",
+            "email": "info@centralgrandcafe.hu"
+          },
+          "getThere": {
+            "mode": "Walk",
+            "minutes": 12,
+            "distance": "about 900 m",
+            "leaveBy": "08:40",
+            "note": "Leave at 08:40: the walk takes about 12 minutes, so you arrive around 08:52, 8 minutes before the 09:00 reservation. This is an estimate from the map positions, so check it once in a map app.",
+            "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kir%C3%A1ly%20utca%208%2C%201061%20Budapest&destination=Centr%C3%A1l%20Grand%20Cafe%20%26%20Bar%2C%20K%C3%A1rolyi%20utca%209%2C%20Budapest&travelmode=walking"
+          },
+          "links": [
+            {
+              "label": "Reservation page",
+              "url": "https://centralgrandcafe.hu/en/reservations/"
+            }
+          ],
+          "files": [],
+          "notes": [
+            "After breakfast, the Jewish Quarter tour starts at 10:30 at Erzsébet tér, about 12 minutes on foot from the café. Leave the café by 10:05 at the latest.",
+            "Check in the confirmation email that the table is for 3."
+          ]
+        },
+        {
           "id": "d3-tour",
           "getThere": {
             "mode": "Walk",
@@ -458,6 +497,7 @@
             }
           ],
           "notes": [
+            "If you come from breakfast at Centrál, leave the café by 10:05 to arrive by 10:20.",
             "Nearest metro: Deák tér (M1).",
             "Cancel or change using the confirmation email if you cannot attend.",
             "Saturday: synagogue interiors are usually closed to visitors; ask the guide what the tour includes."
@@ -546,6 +586,40 @@
         "Shops and supermarkets reopen today."
       ],
       "items": [
+        {
+          "id": "d4-brunch",
+          "time": "09:30",
+          "status": "pending",
+          "type": "food",
+          "title": "Brunch: SIRAP brunch&more",
+          "details": "Table booked on the restaurant’s online reservation page (dish.co) for 09:30. No confirmation number yet: the confirmation should arrive by email, so check your inbox and add the number here. Breakfast and brunch place; open on Sundays from 09:00 to 15:00.",
+          "location": {
+            "name": "SIRAP brunch&more",
+            "address": "Veres Pálné utca 14, 1053 Budapest",
+            "lat": 47.4914253,
+            "lng": 19.0560926,
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=SIRAP%20brunch%26more%2C%20Veres%20P%C3%A1ln%C3%A9%20utca%2014%2C%20Budapest"
+          },
+          "getThere": {
+            "mode": "Walk",
+            "minutes": 13,
+            "distance": "about 1 km",
+            "leaveBy": "09:10",
+            "note": "Leave at 09:10: the walk takes about 13 minutes, so you arrive around 09:23, 7 minutes before the 09:30 reservation. This is an estimate from the map positions, so check it once in a map app.",
+            "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kir%C3%A1ly%20utca%208%2C%201061%20Budapest&destination=SIRAP%20brunch%26more%2C%20Veres%20P%C3%A1ln%C3%A9%20utca%2014%2C%20Budapest&travelmode=walking"
+          },
+          "links": [
+            {
+              "label": "Reservation page",
+              "url": "https://reservation.dish.co/shortlink/340568"
+            }
+          ],
+          "files": [],
+          "notes": [
+            "It is near the Váci utca area, so it fits the shopping morning.",
+            "Check in the confirmation email that the table is for 3."
+          ]
+        },
         {
           "id": "d4-checkout",
           "status": "booked",
@@ -730,7 +804,8 @@
     "Save the cruise voucher and tour confirmations as PDFs or screenshots on each phone",
     "Dec 25: check City Park rink ticket prices and that it is open before going",
     "Dec 27: shopping plan is up to the girls (optional: Dohány Synagogue or a Parliament tour, both need tickets bought in advance)",
-    "Dec 26 dinner at Tokio: check the local time (the calendar shows 19:00, which may be Israel time, so 18:00 in Budapest) and that the table is for 3"
+    "Dec 26 dinner at Tokio: check the local time (the calendar shows 19:00, which may be Israel time, so 18:00 in Budapest) and that the table is for 3",
+    "Dec 26 breakfast at Centrál and Dec 27 brunch at SIRAP: add the confirmation numbers when the emails arrive, and check that both tables are for 3"
   ],
   "photo": "photo.jpg",
   "inbox": []
